@@ -41,6 +41,38 @@ graph LR
 
 **The Flow:** Capture insights → Store in repo → Apply to `~/.cursor/` or new projects
 
+## Ideation-to-Implementation Pipeline
+
+The commands in [`global/commands/`](global/commands/) form a structured, gated development pipeline from initial idea through verified implementation (see [global/COMMANDS_OVERVIEW.md](global/COMMANDS_OVERVIEW.md) for full details):
+
+```mermaid
+flowchart LR
+    A["Feature Idea"] --> B["/discuss"]
+    B --> C{"Proceed?"}
+    C -- "No" --> Z["Defer / Reject"]
+    C -- "Yes" --> D["/mk-req"]
+    D --> E["/gen-design"]
+    E --> F["/gen-tasks"]
+    F --> G["/implement-g"]
+    G --> H["/code-review"]
+    H --> I{"Issues?"}
+    I -- "Yes" --> J["/fix & /fix-failing-tests"]
+    J --> G
+    I -- "No" --> K["Merged & Verified"]
+```
+
+- **Plan & specify:** `/discuss` validates scope, `/mk-req` captures acceptance criteria, `/gen-design` drafts technical architecture, and `/gen-tasks` breaks work into testable steps.
+- **Build & verify:** `/implement-g` executes tasks with typecheck, lint, test, and build gates (chainable via `-rps`), followed by `/code-review` and targeted test repair (`/fix`, `/fix-failing-tests`).
+- **Autonomous loop:** `/ralph-manual` explores unattended PRD-driven execution where tasks cannot be marked complete until checks pass.
+
+### Evolution to Claude Code & MCP Agent Workflows
+
+The RACS architecture pioneered here directly informed subsequent **Claude Code** and **Model Context Protocol (MCP)** agent workflows:
+
+- **Slash commands & skills** evolved into versioned, portable Claude Code skills and MCP-served capability registries shared across CLI, chat, and background agents.
+- **Gated specs & checklists** (`/discuss` → `/mk-req` → `/gen-tasks` → `/implement-g`) matured into structured agent-ready work packets, automated QA review loops, and isolated git worktree execution.
+- **Static `mcp.json` configs** grew into first-class MCP servers exposing typed tools, memory, and operational workflows across repositories.
+
 ## What's This?
 
 This repo contains:
